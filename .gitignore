@@ -8,6 +8,7 @@ target/
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
+.idea/
 *.iws
 *.iml
 *.ipr
@@ -35,7 +36,9 @@ build/
 .vscode/
 
 ### Mac OS ###
-.DS_Store**/target/
+.DS_Store
+**/target/
+logs/*
 
 ### Secrets
 

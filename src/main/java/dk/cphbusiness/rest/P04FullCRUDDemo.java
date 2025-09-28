@@ -22,6 +22,12 @@ public class P04FullCRUDDemo {
                     path("/test", () -> {
                         get("/", ctx->ctx.contentType("text/plain").result("Hello World"));
                         get("/{id}", ctx->ctx.contentType("text/plain").result("Hello World "+ctx.pathParam("id")));
+<<<<<<< Updated upstream
+=======
+//                        post("/", ctx->ctx.result("Hello World "+ctx.body()));
+//                        put("/{id}", ctx->ctx.result("Url: "+ctx.fullUrl()+", Path parameter: "+ctx.pathParam("id")+", Body: "+ctx.body()));
+//                        delete("/{id}", ctx->ctx.result("Hello World "+ctx.pathParam("id")));
+>>>>>>> Stashed changes
                     });
                 });
     }

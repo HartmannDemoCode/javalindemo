@@ -43,8 +43,13 @@ public class ApplicationConfig {
             config.bundledPlugins.enableDevLogging(); // enables extensive development logging in terminal
             config.staticFiles.add("/public"); // enables serving of static files from the public folder in the classpath. PROs: easy to use, CONs: you have to restart the server every time you change a file
             config.http.defaultContentType = "application/json"; // default content type for requests
+<<<<<<< Updated upstream
             config.router.contextPath = "/api"; // base path for all routes
             config.bundledPlugins.enableRouteOverview("/routes", Role.ADMIN); // html overview of all registered routes at /routes for api documentation: https://javalin.io/news/2019/08/11/javalin-3.4.1-released.html
+=======
+            config.routing.contextPath = "/api"; // base path for all routes
+            config.plugins.register(new RouteOverviewPlugin("/routes", Role.ADMIN)); // html overview of all registered routes at /routes for api documentation: https://javalin.io/news/2019/08/11/javalin-3.4.1-released.html
+>>>>>>> Stashed changes
         });
         return appConfig;
     }
@@ -91,6 +96,24 @@ public class ApplicationConfig {
         app.stop();
         return appConfig;
     }
+<<<<<<< Updated upstream
+=======
+//    public static int getPort() {
+//        return Integer.parseInt(Utils.getPomProp("javalin.port"));
+//    }
+
+    public ApplicationConfig setErrorHandling() {
+        // To use this one, just set ctx.status(404) in the controller and add a ctx.attribute("msg", "Your message") to the ctx
+        // Look at the PersonController: delete() method for an example
+        // Might be better to just use the setApiExceptionHandling method below
+        app.error(404, ctx -> {
+            String message = ctx.attribute("msg");
+            message = "{\"msg\": \"" + message + "\"}";
+            ctx.json(message);
+        });
+        return appConfig;
+    }
+>>>>>>> Stashed changes
 
     public ApplicationConfig setApiExceptionHandling() {
         app.exception(ApiException.class, (e, ctx) -> {
