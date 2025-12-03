@@ -66,11 +66,6 @@ public class TestUtils {
             Hobby h1 = new Hobby("Fodbold", Hobby.HobbyCategory.COMPETITION);
             Hobby h2 = new Hobby("Håndbold", Hobby.HobbyCategory.COMPETITION);
             Hobby h3 = new Hobby("Kahoot", Hobby.HobbyCategory.EDUCATIONAL);
-            h1.addAssociation(p1);
-            h1.addAssociation(p2);
-            h2.addAssociation(p2);
-            h2.addAssociation(p3);
-            h3.addAssociation(p3);
             em.persist(p1);
             em.persist(p2);
             em.persist(p3);
@@ -97,10 +92,7 @@ public class TestUtils {
                     Map.entry("Address3", a3),
                     Map.entry("Phone1", ph1),
                     Map.entry("Phone2", ph2),
-                    Map.entry("Phone3", ph3),
-                    Map.entry("Hobby1", h1),
-                    Map.entry("hobby2", h2),
-                    Map.entry("hobby3", h3)
+                    Map.entry("Phone3", ph3)
             );
         }
     }

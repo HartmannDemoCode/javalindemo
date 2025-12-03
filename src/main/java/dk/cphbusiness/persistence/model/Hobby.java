@@ -16,7 +16,7 @@ import java.util.Set;
 @AllArgsConstructor
 @Builder
 @NoArgsConstructor
-public class Hobby implements IJPAEntity<String>, IAssociableEntity<Person>{
+public class Hobby{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,27 +33,13 @@ public class Hobby implements IJPAEntity<String>, IAssociableEntity<Person>{
     @ToString.Exclude
     private final Set<Person> persons = new HashSet<>();
 
-    public String getId() {
-        return name;
-    }
-
     @Builder
     public Hobby(String name, HobbyCategory category ) {
         this.name = name;
         this.category = category;
     }
 
-    @Override
-    public void addAssociation(Person entity) {
-        this.persons.add(entity);
-        entity.getHobbies().add(this);
-    }
 
-    @Override
-    public void removeAssociation(Person entity) {
-        this.persons.remove(entity);
-        entity.getHobbies().remove(this);
-    }
     @Getter
     public enum HobbyCategory {
         EDUCATIONAL("Educational"),

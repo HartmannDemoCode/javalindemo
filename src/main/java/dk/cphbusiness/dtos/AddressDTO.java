@@ -35,7 +35,7 @@ public class AddressDTO {
     public Address getEntity() {
         Address address = new Address();
         if(id!=null)
-            address.setId(Integer.parseInt(id));
+            address.setId(Long.parseLong(id));
         address.setStreet(street);
         address.setZip(new Zip(city, zipCode));
         return address;

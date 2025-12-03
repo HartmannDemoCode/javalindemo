@@ -90,7 +90,6 @@ public class SecurityController implements ISecurityController {
     /**
      * Purpose: For a user to prove who they are with a valid token
      *
-     * @return
      */
     @Override
     public void authenticate(Context ctx) {
@@ -113,7 +112,6 @@ public class SecurityController implements ISecurityController {
     /**
      * Purpose: To check if the Authenticated user has the rights to access a protected endpoint
      *
-     * @return
      */
     @Override
     public void authorize(Context ctx) {
