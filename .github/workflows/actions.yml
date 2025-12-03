@@ -1,4 +1,4 @@
-name: GITHUB ACTIONS WORKFLOW DEMO
+name: GITHUB ACTIONS WORKFLOW
 on:
   push:
     branches: [ main, hibernate ]

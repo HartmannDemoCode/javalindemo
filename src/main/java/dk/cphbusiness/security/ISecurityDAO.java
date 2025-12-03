@@ -13,4 +13,5 @@ public interface ISecurityDAO {
     UserDTO addRoleToUser(String username, String role);
     UserDTO removeRoleFromUser(String username, String role);
 
+    UserDTO makeUserAdmin(String username);
 }

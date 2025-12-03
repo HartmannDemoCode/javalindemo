@@ -233,8 +233,7 @@ class PersonHandlerTest {
     public void testPrintResponse() {
         Person person = (Person) entities.get("Person3");
         Response response = given().when().get("/person/" + person.getId());
-        ResponseBody body = response.getBody();
-        System.out.println(body.prettyPrint());
+        System.out.println(response.getBody());
 
         response
                 .then()

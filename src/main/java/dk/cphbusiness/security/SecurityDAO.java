@@ -85,7 +85,21 @@ public class SecurityDAO implements ISecurityDAO {
             em.getTransaction().begin();
             foundUser.removeRole(role);
             em.getTransaction().commit();
-            return new UserDTO(foundUser.getUsername(), foundUser.getRoles().stream().map(r -> r.getRoleName()).collect(Collectors.toSet()));
+            return new UserDTO(foundUser.getUsername(), foundUser.getRoles().stream().map(Role::getRoleName).collect(Collectors.toSet()));
+        }
+    }
+
+    @Override
+    public UserDTO makeUserAdmin(String username) {
+        try(EntityManager em = emf.createEntityManager()){
+            User foundUser = em.createQuery("SELECT u FROM User u WHERE u.username = :username", User.class)
+                    .setParameter("username", username)
+                    .getSingleResult();
+            Role adminRole = em.find(Role.class, "admin");
+            em.getTransaction().begin();
+            foundUser.addRole(adminRole);
+            em.getTransaction().commit();
+            return new UserDTO(foundUser.getUsername(), foundUser.getRoles().stream().map(Role::getRoleName).collect(Collectors.toSet()));
         }
     }
 }

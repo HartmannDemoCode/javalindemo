@@ -88,20 +88,19 @@ public class TestUtils {
             em.persist(h2);
             em.persist(h3);
             em.getTransaction().commit();
-            Map<String, IJPAEntity> entityMap = new HashMap<>();
-            return Map.of("Person1", p1 // MAX 10 entries this way (alternatively use Map.ofEntries(Map.entry("Person1", p1))
-                    , "Person2", p2
-                    , "Person3", p3
-                    , "Address1", a1
-                    , "Address2", a2
-                    , "Address3", a3
-                    , "Phone1", ph1
-                    , "Phone2", ph2
-                    , "Phone3", ph3
-                    , "Hobby1", h1
-//                    , "hobby2", h2
-//                    , "hobby2", h2
-//                    , "hobby3", h3
+            return Map.<String, IJPAEntity>ofEntries(
+                    Map.entry("Person1", p1),
+                    Map.entry("Person2", p2),
+                    Map.entry("Person3", p3),
+                    Map.entry("Address1", a1),
+                    Map.entry("Address2", a2),
+                    Map.entry("Address3", a3),
+                    Map.entry("Phone1", ph1),
+                    Map.entry("Phone2", ph2),
+                    Map.entry("Phone3", ph3),
+                    Map.entry("Hobby1", h1),
+                    Map.entry("hobby2", h2),
+                    Map.entry("hobby3", h3)
             );
         }
     }

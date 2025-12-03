@@ -1,5 +1,4 @@
-# Non-existing endpoint
-GET http://localhost:7007/api/auth/demo
+GET {{url}}/auth/test
 ###
 POST http://localhost:7007/api/auth/register
 
@@ -22,23 +21,14 @@ POST http://localhost:7007/api/auth/login
 %}
 ###
 GET http://localhost:7007/api/protected/user_demo
-<<<<<<< Updated upstream
 Authorization: Bearer {{token}}
 ###
 GET http://localhost:7007/api/protected/admin_demo
 Authorization: Bearer {{token}}
-=======
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJUaG9tYXMgSGFydG1hbm4iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxMDMzODg0Miwicm9sZXMiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4ifQ.XPbVAL4SXwnnbB6BjApIrPLzlQjQvR6uQ8THWRCxDmU
-###
-GET http://localhost:7007/api/protected/admin_demo
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJUaG9tYXMgSGFydG1hbm4iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxMDMzODg0Miwicm9sZXMiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4ifQ.XPbVAL4SXwnnbB6BjApIrPLzlQjQvR6uQ8THWRCxDmU
->>>>>>> Stashed changes
 ###
 GET http://localhost:7007/api/routes
 Authorization: Bearer {{token}}
 ###
 GET http://localhost:7007/api/auth/verify
 Authorization: Bearer {{token}}
-###
-GET http://localhost:7007/api/auth/tokenlifespan
-Authorization: Bearer {{token}}
+

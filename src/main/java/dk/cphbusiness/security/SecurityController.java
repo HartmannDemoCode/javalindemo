@@ -142,33 +142,18 @@ public class SecurityController implements ISecurityController {
     }
 
     @Override
-    public void timeToLive(Context ctx) {
-        String token = getToken(ctx);
-
-        String[] chunks = token.split("\\.");
-        if (chunks.length != 3) {
-            throw new UnauthorizedResponse("Token is not valid");
-        }
+    public void makeAdmin(Context ctx) {
+        ObjectNode returnObject = objectMapper.createObjectNode();
         try {
-            Base64.Decoder decoder = Base64.getUrlDecoder();
-            String jwtHeader = new String(decoder.decode(chunks[0]));
-            String payload = new String(decoder.decode(chunks[1]));
-            JsonNode node = objectMapper.readTree(payload);
-            Long time = node.get("exp").asLong();
-            LocalDateTime expireTime = LocalDateTime.ofInstant(Instant.ofEpochSecond(time), TimeZone.getDefault().toZoneId());
-            ZonedDateTime ztime = expireTime.atZone(TimeZone.getDefault().toZoneId());
-            ZonedDateTime now = ZonedDateTime.now();
-            Long difference = ztime.toEpochSecond() - now.toEpochSecond();
-
-
-            ctx.status(200)
-                    .json(objectMapper.createObjectNode()
-                            .put("msg", "Token is valid until: " + ztime)
-                            .put("expireTime", ztime.toOffsetDateTime().toString())
-                            .put("secondsToLive", difference));
-
-        } catch (JsonProcessingException ex) {
-            logger.error("Could not read payload", ex);
+            String username = ctx.pathParamAsClass("username", String.class)
+                    .check(u -> u != null && !u.isEmpty(), "Username must be provided")
+                    .get();
+            UserDTO updatedUser = securityDAO.makeUserAdmin(username);
+            ctx.status(200).json(returnObject
+                    .put("msg", "User " + updatedUser.getUsername() + " is now an ADMIN"));
+        } catch (EntityNotFoundException e) {
+            ctx.status(HttpStatus.UNPROCESSABLE_CONTENT);
+            ctx.json(returnObject.put("msg", e.getMessage()));
         }
     }
 

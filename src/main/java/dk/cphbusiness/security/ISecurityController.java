@@ -17,5 +17,5 @@ public interface ISecurityController {
     void authenticate(Context ctx); // to verify roles inside token
     void authorize(Context ctx);
     void verify(Context ctx); // to verify a token
-    void timeToLive(Context ctx); // to check how long a token is valid
+    void makeAdmin(Context ctx);
 }

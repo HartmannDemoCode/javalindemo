@@ -16,6 +16,9 @@ POST http://{{url}}/auth/login
 %}
 
 ###
+GET http://{{url}}/person
+
+###
 POST http://{{url}}/person
 Authorization: Bearer {{token}}
 
@@ -27,4 +30,4 @@ Authorization: Bearer {{token}}
          "birthDate": "1980-01-01",
 }
 ###
-GET http://{{url}}/person/1
+GET http://{{url}}/person/
