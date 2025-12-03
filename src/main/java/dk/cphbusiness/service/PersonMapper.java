@@ -6,7 +6,7 @@ import dk.cphbusiness.persistence.model.Person;
 public class PersonMapper {
     // map Person to PersonDTO
 
-    public Person toEntity(PersonDTO personDTO) {
+    public static Person toEntity(PersonDTO personDTO) {
         Person person = Person.builder()
                 .firstName(personDTO.getFirstName())
                 .lastName(personDTO.getLastName())

@@ -2,6 +2,7 @@ package rest;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import dk.cphbusiness.dtos.PersonDTO;
 import dk.cphbusiness.persistence.HibernateConfig;
 import dk.cphbusiness.persistence.model.IJPAEntity;
 import dk.cphbusiness.persistence.model.Person;
@@ -241,7 +242,7 @@ public class SecurityTest {
                 .then()
                 .assertThat()
                 .statusCode(HttpStatus.OK_200)
-                .body("id", equalTo(populated.get("Person1").getId().toString()))
+                .body("id", equalTo(((Person) populated.get("Person1")).getId().intValue()))
                 .body("firstName", equalTo(((Person)populated.get("Person1")).getFirstName()))
                 .body("phones", hasItems(hasEntry("number","12345678"),hasEntry("description","Hans' telefon")));
     }

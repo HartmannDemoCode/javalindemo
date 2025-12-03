@@ -208,7 +208,7 @@ class PersonHandlerTest {
                 .then()
                 .assertThat()
                 .statusCode(HttpStatus.OK_200)
-                .body("id", equalTo(person.getId().toString()))
+                .body("id", equalTo(person.getId().intValue()))
                 .body("firstName", equalTo(person.getFirstName()))
                 .body("phones", hasItems(hasEntry("number", "11111111"), hasEntry("number", "20666666")));
     }

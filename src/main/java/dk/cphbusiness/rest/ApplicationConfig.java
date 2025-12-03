@@ -122,7 +122,7 @@ public class ApplicationConfig {
     public ApplicationConfig setGeneralExceptionHandling() {
         app.exception(Exception.class, (e, ctx) -> {
             logger.error("An exception occurred: " + e.getMessage());
-            ctx.result(e.getMessage());
+            ctx.status(500).result(e.getMessage());
         });
         return appConfig;
     }

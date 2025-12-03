@@ -51,12 +51,13 @@ public class PersonDAO implements IDAO<PersonDTO> {
 
 
     @Override
-public PersonDTO create(PersonDTO entity) {
+public PersonDTO create(PersonDTO person) {
     try(EntityManager em = emf.createEntityManager()) {
+        Person entity = PersonMapper.toEntity(person);
         em.getTransaction().begin();
         em.persist(entity);
         em.getTransaction().commit();
-        return entity;
+        return PersonMapper.fromEntity(entity);
     }
 }
 

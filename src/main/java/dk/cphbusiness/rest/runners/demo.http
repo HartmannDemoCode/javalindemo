@@ -57,7 +57,7 @@ POST {{url}}/auth/login
 
 ### Create a new person
 POST {{url}}/person
-Authorization: Bearer {{usertoken}}
+Authorization: Bearer {{admintoken}}
 
 {
     "firstName": "Alice",
