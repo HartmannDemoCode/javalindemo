@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 @NoArgsConstructor
 @Builder
 public class PersonDTO {
-    private String id;
+    private Long id;
     private String firstName;
     private String lastName;
     private String email;
@@ -26,7 +26,7 @@ public class PersonDTO {
     private String address;
     private Set<String> hobbies;
 
-    public PersonDTO(String id, String firstName, String lastName, String email, LocalDate birthDate) {
+    public PersonDTO(Long id, String firstName, String lastName, String email, LocalDate birthDate) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -35,7 +35,7 @@ public class PersonDTO {
     }
     public PersonDTO(Person person) {
         if(person.getId()!=null)
-            this.id = person.getId().toString();
+            this.id = person.getId();
         this.firstName = person.getFirstName();
         this.lastName = person.getLastName();
         this.email = person.getEmail();
@@ -48,19 +48,8 @@ public class PersonDTO {
             this.address = person.getAddress().getStreet()+ ", " + person.getAddress().getZip().getZip() + " " + person.getAddress().getZip().getCityName();
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
-    }
-    public Person toEntity() {
-        Person person = Person.builder()
-                .firstName(firstName)
-                .lastName(lastName)
-                .email(email)
-                .birthDate(birthDate)
-                .build();
-        if(id!=null)
-            person.setId(Integer.parseInt(id));
-        return person;
     }
     public static Set<PersonDTO> getEntities(Set<Person> persons) {
         return persons.stream().map(person -> new PersonDTO(person)).collect(Collectors.toSet());

@@ -35,7 +35,7 @@ public class TestUtils {
         }
     }
 
-    public Map<String, IJPAEntity> createPersonEntities(EntityManagerFactory emfTest) {
+    public Map<String, Object> createPersonEntities(EntityManagerFactory emfTest) {
         try (EntityManager em = emfTest.createEntityManager()) {
             em.getTransaction().begin();
             em.createQuery("DELETE FROM Phone").executeUpdate();
@@ -66,11 +66,6 @@ public class TestUtils {
             Hobby h1 = new Hobby("Fodbold", Hobby.HobbyCategory.COMPETITION);
             Hobby h2 = new Hobby("Håndbold", Hobby.HobbyCategory.COMPETITION);
             Hobby h3 = new Hobby("Kahoot", Hobby.HobbyCategory.EDUCATIONAL);
-            h1.addAssociation(p1);
-            h1.addAssociation(p2);
-            h2.addAssociation(p2);
-            h2.addAssociation(p3);
-            h3.addAssociation(p3);
             em.persist(p1);
             em.persist(p2);
             em.persist(p3);
@@ -88,7 +83,7 @@ public class TestUtils {
             em.persist(h2);
             em.persist(h3);
             em.getTransaction().commit();
-            Map<String, IJPAEntity> entityMap = new HashMap<>();
+            Map<String, Object> entityMap = new HashMap<>();
             return Map.of("Person1", p1 // MAX 10 entries this way (alternatively use Map.ofEntries(Map.entry("Person1", p1))
                     , "Person2", p2
                     , "Person3", p3

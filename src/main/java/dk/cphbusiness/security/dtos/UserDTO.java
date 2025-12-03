@@ -1,6 +1,6 @@
 package dk.cphbusiness.security.dtos;
 
-import dk.cphbusiness.security.User;
+import dk.cphbusiness.security.entities.User;
 import lombok.*;
 
 import java.util.HashSet;

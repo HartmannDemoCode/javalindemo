@@ -18,11 +18,11 @@ import java.util.Set;
 @NamedQueries({
     @NamedQuery(name="Address.deleteAll", query="DELETE FROM Address")
 })
-public class Address implements IJPAEntity<Integer>, IAssociableEntity<Person>{
+public class Address implements IJPAEntity<Long>, IAssociableEntity<Person>{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Integer id;
+    Long id;
 
     @Column(name = "street", nullable = false)
     private String street;

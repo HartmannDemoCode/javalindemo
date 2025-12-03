@@ -90,7 +90,6 @@ public class SecurityController implements ISecurityController {
     /**
      * Purpose: For a user to prove who they are with a valid token
      *
-     * @return
      */
     @Override
     public void authenticate(Context ctx) {
@@ -113,7 +112,6 @@ public class SecurityController implements ISecurityController {
     /**
      * Purpose: To check if the Authenticated user has the rights to access a protected endpoint
      *
-     * @return
      */
     @Override
     public void authorize(Context ctx) {
@@ -141,36 +139,6 @@ public class SecurityController implements ISecurityController {
         ctx.status(200).json(objectMapper.createObjectNode().put("msg", "Token is valid"));
     }
 
-    @Override
-    public void timeToLive(Context ctx) {
-        String token = getToken(ctx);
-
-        String[] chunks = token.split("\\.");
-        if (chunks.length != 3) {
-            throw new UnauthorizedResponse("Token is not valid");
-        }
-        try {
-            Base64.Decoder decoder = Base64.getUrlDecoder();
-            String jwtHeader = new String(decoder.decode(chunks[0]));
-            String payload = new String(decoder.decode(chunks[1]));
-            JsonNode node = objectMapper.readTree(payload);
-            Long time = node.get("exp").asLong();
-            LocalDateTime expireTime = LocalDateTime.ofInstant(Instant.ofEpochSecond(time), TimeZone.getDefault().toZoneId());
-            ZonedDateTime ztime = expireTime.atZone(TimeZone.getDefault().toZoneId());
-            ZonedDateTime now = ZonedDateTime.now();
-            Long difference = ztime.toEpochSecond() - now.toEpochSecond();
-
-
-            ctx.status(200)
-                    .json(objectMapper.createObjectNode()
-                            .put("msg", "Token is valid until: " + ztime)
-                            .put("expireTime", ztime.toOffsetDateTime().toString())
-                            .put("secondsToLive", difference));
-
-        } catch (JsonProcessingException ex) {
-            logger.error("Could not read payload", ex);
-        }
-    }
 
     private @NotNull UserDTO validateAndGetUserFromToken(Context ctx) {
         String token = getToken(ctx);

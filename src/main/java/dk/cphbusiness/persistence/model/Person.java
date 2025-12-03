@@ -23,12 +23,12 @@ import java.util.Set;
 @NamedQueries({
         @NamedQuery(name="Person.deleteAll", query="DELETE FROM Person")
 })
-public class Person implements IJPAEntity<Integer> {
+public class Person implements IJPAEntity<Long> {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
-    private Integer id;
+    private Long id;
 
     @Column(name = "first_name", nullable = false)
     private String firstName;

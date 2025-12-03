@@ -44,9 +44,6 @@ public class RestRoutes {
           post("/", personEntityController.create(), Role.ADMIN);
           put("/{id}", personEntityController.update(), Role.ADMIN);
           delete("/{id}", personEntityController.delete(), Role.ADMIN);
-          post("connect/address/{personId}/{addressId}", personEntityController.connectPersonToAddress(), Role.ADMIN);
-          post("connect/phone/{personId}/{phoneId}", personEntityController.connectPersonToPhone(), Role.ADMIN);
-          post("connect/hobby/{personId}/{hobbyId}", personEntityController.connectPersonToHobby(), Role.ADMIN);
 
       });
     };

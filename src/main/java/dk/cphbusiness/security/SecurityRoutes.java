@@ -18,17 +18,9 @@ public class SecurityRoutes {
         return ()->{
             path("/auth", ()->{
                 get("/test", ctx->ctx.json(jsonMapper.createObjectNode().put("msg",  "Hello from Open")),Role.ANYONE);
-<<<<<<< Updated upstream
-                post("/login", securityController::login,Role.ANYONE);
-                post("/register", securityController::register,Role.ANYONE);
-                get("/verify", securityController::verify ,Role.ANYONE);
-                get("/tokenlifespan", securityController::timeToLive ,Role.ANYONE);
-=======
-                post("/login", securityController.login(),Role.ANYONE);
-                post("/register", securityController.register(),Role.ANYONE);
-//                post("/authenticate", securityController.authenticate());
-//                get("/logout", securityController.logout());
->>>>>>> Stashed changes
+                post("/login", securityController::login, Role.ANYONE);
+                post("/register", securityController::register, Role.ANYONE);
+                get("/verify", securityController::verify, Role.ANYONE);
             });
         };
     }
