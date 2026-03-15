@@ -1,10 +1,6 @@
-package dk.cphbusiness.security;
+package dk.cphbusiness.security.controllers;
 
-import dk.bugelhartmann.UserDTO;
 import io.javalin.http.Context;
-import io.javalin.http.Handler;
-
-import java.util.Set;
 
 /**
  * Purpose: To handle security in the API by making javalin handlers to use in the API routes

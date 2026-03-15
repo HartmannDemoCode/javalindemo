@@ -18,21 +18,29 @@ import java.util.Properties;
  */
 public class HibernateConfig {
     private static EntityManagerFactory emf;
+    private static EntityManagerFactory emfForTest;
     private static boolean isIntegrationTest = false; // this flag is set for
     public static void setTestMode(boolean isTest) {
         HibernateConfig.isIntegrationTest = isTest;
     }
 
-    private static EntityManagerFactory emfTest;
     public static EntityManagerFactory getEntityManagerFactory() {
-        if (emf == null)
-            emf = createEMF(false);
-        return emf;
+        if(isIntegrationTest){
+           if(emfForTest == null || !emfForTest.isOpen())
+               emfForTest = createEMF();
+           return emfForTest;
+        } else {
+            if (emf == null || !emf.isOpen())
+                emf = createEMF();
+            return emf;
+        }
     }
-    public static EntityManagerFactory getEntityManagerFactoryForTest() {
-        if (emfTest == null)
-            emfTest = createEMF(true);
-        return emfTest;
+
+    public static void shutdownTestEmf() {
+        if (emfForTest != null) {
+            try { if (emfForTest.isOpen()) emfForTest.close(); }
+            finally { emfForTest = null; }
+        }
     }
     // TODO: IMPORTANT: Add Entity classes here for them to be registered with Hibernate
     private static void getAnnotationConfiguration(Configuration configuration) {
@@ -45,13 +53,13 @@ public class HibernateConfig {
         configuration.addAnnotatedClass(Zip.class);
     }
 
-    private static EntityManagerFactory createEMF(boolean forTest) {
+    private static EntityManagerFactory createEMF() {
         try {
             Configuration configuration = new Configuration();
             Properties props = new Properties();
             // Set the properties
             setBaseProperties(props);
-            if(forTest || isIntegrationTest) {
+            if(isIntegrationTest) {
                 props = setTestProperties(props);
             }
             else if(System.getenv("DEPLOYED") != null) {
@@ -77,6 +85,7 @@ public class HibernateConfig {
     private static String getDBName() {
         return Utils.getPropertyValue("db.name", "properties-from-pom.properties");
     }
+
     private static Properties setBaseProperties(Properties props){
         props.put("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect");
         props.put("hibernate.connection.driver_class", "org.postgresql.Driver");

@@ -1,4 +1,4 @@
-package dk.cphbusiness.security;
+package dk.cphbusiness.security.daos;
 
 import dk.bugelhartmann.UserDTO;
 import dk.cphbusiness.exceptions.ApiException;
@@ -52,9 +52,10 @@ public class SecurityDAO implements ISecurityDAO {
             userEntity = new User(username, password);
             em.getTransaction().begin();
             Role userRole = em.find(Role.class, "user");
-            if (userRole == null)
+            if (userRole == null) {
                 userRole = new Role("user");
                 em.persist(userRole);
+            }
             userEntity.addRole(userRole);
             em.persist(userEntity);
             em.getTransaction().commit();

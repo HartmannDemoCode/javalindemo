@@ -1,13 +1,12 @@
-package dk.cphbusiness.security;
+package dk.cphbusiness.security.controllers;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import dk.bugelhartmann.*;
 import dk.cphbusiness.persistence.HibernateConfig;
 import dk.cphbusiness.exceptions.ApiException;
-import dk.cphbusiness.security.entities.User;
+import dk.cphbusiness.security.daos.ISecurityDAO;
+import dk.cphbusiness.security.daos.SecurityDAO;
 import dk.cphbusiness.exceptions.NotAuthorizedException;
 import dk.cphbusiness.exceptions.ValidationException;
 import dk.cphbusiness.utils.Utils;
@@ -19,13 +18,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.text.ParseException;
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZonedDateTime;
-import java.util.Base64;
 import java.util.Set;
-import java.util.TimeZone;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 /**

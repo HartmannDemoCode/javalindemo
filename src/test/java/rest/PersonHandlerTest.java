@@ -9,14 +9,13 @@ import dk.cphbusiness.persistence.HibernateConfig;
 import dk.cphbusiness.persistence.model.IJPAEntity;
 import dk.cphbusiness.persistence.model.Person;
 import dk.cphbusiness.rest.ApplicationConfig;
-import dk.cphbusiness.rest.RestRoutes;
+import dk.cphbusiness.rest.routes.RestRoutes;
 import dk.cphbusiness.rest.controllers.PersonController;
 import dk.cphbusiness.security.SecurityRoutes;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
-import io.restassured.response.ResponseBody;
 import jakarta.persistence.EntityManagerFactory;
 import org.eclipse.jetty.http.HttpStatus;
 import org.junit.jupiter.api.*;
@@ -27,6 +26,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import static io.javalin.apibuilder.ApiBuilder.get;
+import static io.javalin.apibuilder.ApiBuilder.path;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.hasItems;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -54,32 +55,39 @@ class PersonHandlerTest {
         jsonMapper.findAndRegisterModules(); // needed with pom dependency for jackson to use java 8 LocalDate: https://mkyong.com/java/jackson-java-8-date-time-type-java-time-localdate-not-supported-by-default/
 
         HibernateConfig.setTestMode(true); // IMPORTANT leave this at the very top of this method in order to use the test database
-        RestRoutes restRoutes = new RestRoutes();
+//        RestRoutes restRoutes = new RestRoutes();
 
         // Setup test database using docker testcontainers
         emfTest = HibernateConfig.getEntityManagerFactory();
 
         // Start server
-        appConfig = ApplicationConfig.
-                getInstance()
-                .initiateServer()
-                .checkSecurityRoles()
-//                .setErrorHandling() // This one overrules the setApiExeptionHandling
-                .setGeneralExceptionHandling()
-                .setRoute(restRoutes.getOpenRoutes())
-                .setRoute(SecurityRoutes.getSecurityRoutes())
-                .setRoute(SecurityRoutes.getSecuredRoutes())
-                .setRoute(restRoutes.personEntityRoutes) // A different way to get the EndpointGroup. Getting data from DB
-                .setCORS()
-                .setApiExceptionHandling()
-                .startServer(7777)
-        ;
+        RestRoutes restRoutes = new RestRoutes();
+        SecurityRoutes securityRoutes = new SecurityRoutes();
+        appConfig = ApplicationConfig.getInstance()
+                .security()
+                .route(securityRoutes.getRouteResource("auth"))
+                .route(securityRoutes.getRouteResource("protected"))
+                .route(restRoutes.getRouteResource("open/person"))
+                .route(restRoutes.getRouteResource("person"))
+                .route(() -> {
+                    path("/index", () -> {
+                        get("/", ctx -> ctx.render("index.html"));
+                    });
+                })
+                .cors()
+                .exceptions()
+                .apiExceptions();
+        appConfig.start(7777);
     }
 
     @AfterAll
     static void afterAll() {
         HibernateConfig.setTestMode(false);
+        HibernateConfig.shutdownTestEmf();
         appConfig.stopServer();
+        if (appConfig != null) {
+            appConfig.stopServer();
+        }
     }
 
     @BeforeEach

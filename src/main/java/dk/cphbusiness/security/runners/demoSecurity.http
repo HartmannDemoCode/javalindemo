@@ -7,7 +7,7 @@ POST http://localhost:7007/api/auth/register
     "password": "test123"
 }
 ###
-POST http://localhost:7007/api/auth/login
+POST http://localhost:7070/api/auth/login
 
 {
     "username": "admin",
@@ -20,10 +20,10 @@ POST http://localhost:7007/api/auth/login
  client.log("Username: " + response.body.username);
 %}
 ###
-GET http://localhost:7007/api/protected/user_demo
+GET http://localhost:7070/api/protected/user_demo
 Authorization: Bearer {{token}}
 ###
-GET http://localhost:7007/api/protected/admin_demo
+GET http://localhost:7070/api/protected/admin_demo
 Authorization: Bearer {{token}}
 ###
 GET http://localhost:7007/api/routes
@@ -32,3 +32,10 @@ Authorization: Bearer {{token}}
 GET http://localhost:7007/api/auth/verify
 Authorization: Bearer {{token}}
 
+###
+POST https://tripapi.cphbusinessapps.dk/api/auth/login
+
+{
+    "username": "admin",
+    "password": "admin123"
+}

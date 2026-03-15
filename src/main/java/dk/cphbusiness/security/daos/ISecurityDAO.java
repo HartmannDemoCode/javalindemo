@@ -1,6 +1,5 @@
-package dk.cphbusiness.security;
+package dk.cphbusiness.security.daos;
 import dk.bugelhartmann.UserDTO;
-import dk.cphbusiness.security.entities.User;
 import dk.cphbusiness.exceptions.ValidationException;
 
 /**
@@ -10,8 +9,8 @@ import dk.cphbusiness.exceptions.ValidationException;
 public interface ISecurityDAO {
     UserDTO getVerifiedUser(String username, String password) throws ValidationException;
     UserDTO createUser(String username, String password);
+    UserDTO makeUserAdmin(String username);
     UserDTO addRoleToUser(String username, String role);
     UserDTO removeRoleFromUser(String username, String role);
 
-    UserDTO makeUserAdmin(String username);
 }
