@@ -11,7 +11,7 @@ public class Main {
         RestRoutes restRoutes = new RestRoutes();
         SecurityRoutes securityRoutes = new SecurityRoutes();
 
-        ApplicationConfig.getInstance()
+        new ApplicationConfig()
                 .security()
                 .route(securityRoutes.getRouteResource("auth"))
                 .route(securityRoutes.getRouteResource("protected"))

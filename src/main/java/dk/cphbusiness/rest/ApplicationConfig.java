@@ -19,8 +19,6 @@ import java.util.function.Consumer;
 
 public class ApplicationConfig {
 
-    private static ApplicationConfig instance;
-
     private final ObjectMapper jsonMapper = new ObjectMapper();
     private final Logger logger = LoggerFactory.getLogger(ApplicationConfig.class);
     private final ISecurityController securityController = SecurityController.getInstance();
@@ -30,15 +28,8 @@ public class ApplicationConfig {
 
     private Javalin app;
 
-    private ApplicationConfig() {
+    public ApplicationConfig() {
         configSteps.add(this::applyBaseConfig);
-    }
-
-    public static ApplicationConfig getInstance() {
-        if (instance == null) {
-            instance = new ApplicationConfig();
-        }
-        return instance;
     }
 
     public ApplicationConfig route(EndpointGroup route) {
@@ -49,7 +40,9 @@ public class ApplicationConfig {
     public ApplicationConfig cors() {
         configSteps.add(config -> {
             config.bundledPlugins.enableCors(cors ->
-                    cors.addRule(rule -> rule.anyHost())
+                    cors.addRule(rule -> {
+                        rule.anyHost();
+                    })
             );
             config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
         });
@@ -128,6 +121,7 @@ public class ApplicationConfig {
     public void stopServer() {
         if (app != null) {
             app.stop();
+            app = null;
         }
     }
 
@@ -152,4 +146,5 @@ public class ApplicationConfig {
                 System.out.println("Javalin stopped")
         );
     }
+
 }

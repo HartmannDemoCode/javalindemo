@@ -62,7 +62,7 @@ class SecurityTest {
 
         RestRoutes restRoutes = new RestRoutes();
         SecurityRoutes securityRoutes = new SecurityRoutes();
-        appConfig = ApplicationConfig.getInstance()
+        appConfig = new ApplicationConfig()
                 .security()
                 .route(securityRoutes.getRouteResource("auth"))
                 .route(securityRoutes.getRouteResource("protected"))

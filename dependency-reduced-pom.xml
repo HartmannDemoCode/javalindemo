@@ -2,11 +2,26 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>dk.ek</groupId>
-  <artifactId>backend_simple</artifactId>
+  <artifactId>javalindemo</artifactId>
   <version>1.0-SNAPSHOT</version>
   <build>
     <finalName>app</finalName>
     <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <source>${maven.compiler.source}</source>
+          <target>${maven.compiler.target}</target>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+              <version>${lombok.version}</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>properties-maven-plugin</artifactId>
@@ -29,7 +44,7 @@
       </plugin>
       <plugin>
         <artifactId>maven-shade-plugin</artifactId>
-        <version>3.4.1</version>
+        <version>3.5.2</version>
         <executions>
           <execution>
             <phase>package</phase>
@@ -41,26 +56,25 @@
         <configuration>
           <transformers>
             <transformer>
-              <mainClass>dk/cphbusiness/rest/P08All</mainClass>
+              <mainClass>dk.cphbusiness.Main</mainClass>
             </transformer>
+            <transformer />
           </transformers>
           <filters>
             <filter>
               <artifact>*:*</artifact>
               <excludes>
                 <exclude>module-info.class</exclude>
+                <exclude>META-INF/versions/*/module-info.class</exclude>
                 <exclude>META-INF/*.SF</exclude>
                 <exclude>META-INF/*.DSA</exclude>
                 <exclude>META-INF/*.RSA</exclude>
+                <exclude>META-INF/LICENSE*</exclude>
+                <exclude>META-INF/NOTICE*</exclude>
+                <exclude>META-INF/MANIFEST.MF</exclude>
               </excludes>
             </filter>
           </filters>
-          <relocations>
-            <relocation>
-              <pattern>com.example</pattern>
-              <shadedPattern>my.project.com.example</shadedPattern>
-            </relocation>
-          </relocations>
         </configuration>
       </plugin>
     </plugins>
@@ -214,26 +228,20 @@
       <version>1.18.0</version>
       <scope>test</scope>
     </dependency>
-    <dependency>
-      <groupId>org.projectlombok</groupId>
-      <artifactId>lombok</artifactId>
-      <version>1.18.28</version>
-      <scope>provided</scope>
-    </dependency>
   </dependencies>
   <properties>
-    <jackson.version>2.15.0</jackson.version>
+    <jackson.version>2.17.2</jackson.version>
     <hamcrest.version>2.0.0.0</hamcrest.version>
     <restassured.version>5.5.0</restassured.version>
     <jbcrypt.version>0.4</jbcrypt.version>
     <token.security.version>1.0.2</token.security.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <junit.version>5.9.1</junit.version>
-    <javalin.version>6.3.0</javalin.version>
+    <javalin.version>7.0.1</javalin.version>
     <db.name>javalindemo</db.name>
     <hibernate.version>6.2.4.Final</hibernate.version>
     <maven.compiler.source>17</maven.compiler.source>
-    <lombok.version>1.18.28</lombok.version>
+    <lombok.version>1.18.36</lombok.version>
     <maven.compiler.target>17</maven.compiler.target>
     <testcontainers.version>1.18.0</testcontainers.version>
     <postgresql.version>42.6.0</postgresql.version>
